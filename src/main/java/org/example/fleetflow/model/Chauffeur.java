@@ -11,22 +11,16 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.example.fleetflow.Enums.UserRole;
 
 import java.util.List;
 
 
 @AllArgsConstructor
-@NoArgsConstructor
 @Setter
 @Getter
 @Entity
-public class Chauffeur {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
-
-    @NotBlank(message = "Le nom est obligatoire")
-    private String nom;
+public class Chauffeur extends User{
 
     @NotBlank(message = "Le permis type est obligatoire")
     protected String permisType;
@@ -34,11 +28,14 @@ public class Chauffeur {
     @NotNull(message = "Le champ disponible doit être défini")
     private boolean disponible;
 
+
+    public Chauffeur(){
+        super();
+        this.setRole(UserRole.ROLE_CHAUFFEUR);
+    }
+
     @OneToMany(mappedBy = "chauffeur")
     @JsonIgnore
     List<Livraison> livraisons;
-    public Chauffeur(String permisType){
-        this();
-        this.permisType = permisType;
-    }
+
 }

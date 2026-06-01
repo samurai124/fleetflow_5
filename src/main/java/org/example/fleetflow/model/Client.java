@@ -7,34 +7,26 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.*;
+import org.example.fleetflow.Enums.UserRole;
 
 import java.util.List;
 
-@Data
+
 @AllArgsConstructor
-@NoArgsConstructor
 @Setter
 @Getter
 @Entity
-public class Client {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+public class Client extends User{
 
-    @NotBlank(message = "Le nom est obligatoire")
-    private String nom;
 
-    @NotBlank(message = "L'email est obligatoire")
-    @Email(message = "Format d'email invalide")
-    private String email;
+    public Client(){
+        super();
+        this.setRole(UserRole.ROLE_CLIENT);
+    }
 
-    //@NotBlank(message = "Le numéro de téléphone est obligatoire")
-   // @Size(min = 10 , max = 15 , message = "Le numéro de téléphone doit contenir entre 10 et 15 chiffres")
-    private int telephone;
 
     @OneToMany(mappedBy = "client")
     @JsonIgnore
     List<Livraison> livraisons;
-
 
 }
