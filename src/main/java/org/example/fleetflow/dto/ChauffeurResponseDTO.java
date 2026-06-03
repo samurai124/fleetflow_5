@@ -11,8 +11,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ChauffeurResponseDTO {
-    private long id;
+    private Long id;
     private String nom;
+    private String email;
     private String permisType;
     private boolean disponible;
     private Long livraisonsCount;

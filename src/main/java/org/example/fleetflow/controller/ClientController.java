@@ -8,6 +8,7 @@ import org.example.fleetflow.service.ClientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,12 +23,14 @@ public class ClientController {
 
 
     @GetMapping
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER', 'ROLE_CLIENT')")
     public List<ClientResponseDTO> listerClients()
     {
         return clientService.listerClients();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER', 'ROLE_CLIENT')")
     public ResponseEntity<?> getClient(
             @PathVariable long id
     ){
@@ -43,6 +46,7 @@ public class ClientController {
 
 
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
     public ResponseEntity<ClientResponseDTO> ajouterClient(
             @Valid
             @RequestBody ClientRequestDTO dto
@@ -59,6 +63,7 @@ public class ClientController {
 
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
     public ResponseEntity<ClientResponseDTO> editerClient(
             @Valid
             @RequestBody ClientRequestDTO dto,
@@ -70,6 +75,7 @@ public class ClientController {
 
 
     @DeleteMapping
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
     public ResponseEntity<Void> supprimerClient(
             @RequestParam long id
     ) {

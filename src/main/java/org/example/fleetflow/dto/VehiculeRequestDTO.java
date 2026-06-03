@@ -16,7 +16,6 @@ import lombok.NoArgsConstructor;
 @Builder
 public class VehiculeRequestDTO {
 
-    private Long id;
     @NotBlank(message = "Matricule est obligatoire")
     private String matricule;
 

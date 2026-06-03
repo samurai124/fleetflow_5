@@ -8,6 +8,7 @@ import org.example.fleetflow.model.Chauffeur;
 import org.example.fleetflow.repository.ChauffeurRepository;
 import org.example.fleetflow.repository.LivraisonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,10 +29,14 @@ public class ChauffeurService {
     @Autowired
     LivraisonRepository livraisonRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
 
     @Transactional
     public ChauffeurResponseDTO ajouterChauffeur(ChauffeurRequestDTO chauffeurDTO){
-        Chauffeur chauffeur =  chauffeurMapper.toEntity(chauffeurDTO);
+        Chauffeur chauffeur = chauffeurMapper.toEntity(chauffeurDTO);
+        chauffeur.setPassword(passwordEncoder.encode(chauffeurDTO.getPassword()));
         return chauffeurMapper.toDto(chauffeurRepository.save(chauffeur));
     }
 
@@ -56,7 +61,8 @@ public class ChauffeurService {
         if (chauffeurRepository.findById(id).orElse(null) != null){
             Chauffeur chauffeur = chauffeurMapper.toEntity(chauffeurRequestDTO);
             chauffeur.setId(id);
-            ChauffeurResponseDTO chauffeurResponse =chauffeurMapper.toDto(chauffeurRepository.save(chauffeur));
+            chauffeur.setPassword(passwordEncoder.encode(chauffeurRequestDTO.getPassword()));
+            ChauffeurResponseDTO chauffeurResponse = chauffeurMapper.toDto(chauffeurRepository.save(chauffeur));
             return chauffeurResponse;
         }
         return null;

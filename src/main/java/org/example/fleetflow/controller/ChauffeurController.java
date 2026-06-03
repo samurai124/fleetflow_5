@@ -8,6 +8,7 @@ import org.example.fleetflow.service.ChauffeurService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,12 +21,13 @@ public class ChauffeurController {
     ChauffeurService chauffeurService;
 
     @GetMapping
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER', 'ROLE_CHAUFFEUR')")
     public List<ChauffeurResponseDTO> listerChauffeur(){
-
         return chauffeurService.listerChauffeur();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER', 'ROLE_CHAUFFEUR')")
     public ChauffeurResponseDTO consulterChauffeur(
             @PathVariable long id
     ){
@@ -33,11 +35,13 @@ public class ChauffeurController {
     }
 
     @GetMapping("/disponible")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
     public List<ChauffeurResponseDTO> chauffeursDisponible(){
         return chauffeurService.listeChauffeurDisponible();
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
     public ResponseEntity<ChauffeurResponseDTO> ajouterChauffeur(
             @Valid
             @RequestBody ChauffeurRequestDTO chauffeurRequestDTO
@@ -47,6 +51,7 @@ public class ChauffeurController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
     public ResponseEntity<ChauffeurResponseDTO> editerChauffeur(
             @PathVariable long id ,
             @Valid
@@ -57,6 +62,7 @@ public class ChauffeurController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
     public ResponseEntity<Void> supprimerChauffeur(
             @PathVariable long id
     ){

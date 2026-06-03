@@ -33,5 +33,4 @@ public class LivraisonResponseDTO {
     private Long clientId;
     private Long vehiculeId;
     private Long chauffeurId;
-    private Long Total;
 }

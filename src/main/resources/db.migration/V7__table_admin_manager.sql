@@ -1,0 +1,10 @@
+CREATE TABLE admin(
+    id BIGINT PRIMARY KEY ,
+    FOREIGN KEY (id) REFERENCES user(id)
+);
+
+
+CREATE TABLE manager(
+    id BIGINT PRIMARY KEY ,
+    FOREIGN KEY (id) REFERENCES user(id)
+);

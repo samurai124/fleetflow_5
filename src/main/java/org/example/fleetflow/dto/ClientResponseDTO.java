@@ -11,8 +11,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ClientResponseDTO {
-    private long id;
+    private Long id;
     private String nom;
     private String email;
-    private int telephone;
 }

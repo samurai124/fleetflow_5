@@ -17,6 +17,12 @@ public class ChauffeurRequestDTO {
     @NotBlank(message = "Le nom est obligatoire")
     private String nom;
 
+    @NotBlank(message = "L'email est obligatoire")
+    private String email;
+
+    @NotBlank(message = "Le mot de passe est obligatoire")
+    private String password;
+
     @NotBlank(message = "Le permis type est obligatoire")
     private String permisType;
 
