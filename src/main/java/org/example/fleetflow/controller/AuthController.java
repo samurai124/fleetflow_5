@@ -3,7 +3,7 @@ package org.example.fleetflow.controller;
 import org.example.fleetflow.dto.AuthResponse;
 import org.example.fleetflow.dto.LoginRequest;
 import org.example.fleetflow.dto.RegisterRequest;
-import org.example.fleetflow.service.AuthService;
+import org.example.fleetflow.service.AuthServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     @Autowired
-    private AuthService authService;
+    private AuthServiceImpl authService;
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {

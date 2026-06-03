@@ -5,7 +5,7 @@ import org.example.fleetflow.dto.ChauffeurResponseDTO;
 import org.example.fleetflow.mapper.ChauffeurMapper;
 import org.example.fleetflow.model.Chauffeur;
 import org.example.fleetflow.repository.ChauffeurRepository;
-import org.example.fleetflow.service.ChauffeurService;
+import org.example.fleetflow.service.ChauffeurServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -30,7 +30,7 @@ public class ChauffeurServiceTest {
     ChauffeurMapper chauffeurMapper;
 
     @InjectMocks
-    ChauffeurService chauffeurService;
+    ChauffeurServiceImpl chauffeurService;
 
 
     @Test

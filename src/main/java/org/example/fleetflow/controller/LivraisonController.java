@@ -3,9 +3,10 @@ package org.example.fleetflow.controller;
 import org.example.fleetflow.dto.LivraisonRequestDTO;
 import org.example.fleetflow.dto.LivraisonResponseDTO;
 import org.example.fleetflow.Enums.StatutLivraison;
-import org.example.fleetflow.service.LivraisonService;
+import org.example.fleetflow.service.LivraisonServiceImpl;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +23,7 @@ public class LivraisonController {
 
 
     @Autowired
-    private LivraisonService livraisonService;
+    private LivraisonServiceImpl livraisonService;
 
     @GetMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
@@ -85,6 +86,46 @@ public class LivraisonController {
     public ResponseEntity<List<LivraisonResponseDTO>> getByVille(@RequestParam String ville) {
         return ResponseEntity.ok(livraisonService.getLivraisonParVille(ville));
     }
+
+
+    @GetMapping("/lister/paginer")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<LivraisonResponseDTO> listerLivraisonsPaginer(
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return livraisonService.listerLivraisonsPaginer(page,size);
+    }
+
+
+    @GetMapping("/lister/paginer/trier")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<LivraisonResponseDTO> listerLivraisonsPaginerTrier(
+            @RequestParam String sortField,
+            @RequestParam String sortDirection,
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return livraisonService.listerLivraisonsPaginerTrier(sortField,sortDirection,page,size);
+    }
+
+
+
+    @GetMapping("/lister/statut/paginer")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<LivraisonResponseDTO> listerLivraisonsParStatutPaginer(
+            @RequestParam StatutLivraison statut,
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return livraisonService.listerLivraisonsParStatutPaginer(statut,page,size);
+    }
+
+
+
+
+
+
 
 
 

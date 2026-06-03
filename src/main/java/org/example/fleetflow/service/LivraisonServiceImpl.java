@@ -13,14 +13,19 @@ import org.example.fleetflow.repository.ChauffeurRepository;
 import org.example.fleetflow.repository.ClientRepository;
 import org.example.fleetflow.repository.LivraisonRepository;
 import org.example.fleetflow.repository.VehiculeRepository;
+import org.example.fleetflow.serviceInterface.LivraisonService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @Service
-public class LivraisonService {
+public class LivraisonServiceImpl implements LivraisonService {
 
     @Autowired
     LivraisonMapper livraisonMapper;
@@ -37,10 +42,14 @@ public class LivraisonService {
     @Autowired
     VehiculeRepository vehiculeRepository;
 
+
+    @Override
     public List<LivraisonResponseDTO> getAllLivraison() {
         return livraisonMapper.ToDTOs(livraisonRepository.findAll());
     }
 
+
+    @Override
     public LivraisonResponseDTO createLivraison(LivraisonRequestDTO livraisonRequestDTO){
         Livraison livraison = livraisonMapper.ToMapping(livraisonRequestDTO);
         Client client = clientRepository.findById(livraisonRequestDTO.getClientId())
@@ -50,6 +59,8 @@ public class LivraisonService {
         return livraisonMapper.ToDTO(livraisonRepository.save(livraison));
     }
 
+
+    @Override
     public LivraisonResponseDTO assignerChauffeurEtVehicule(Long livraisonId , Long chauffeurId , Long vehiculeId){
         Livraison livraison = livraisonRepository.findById(livraisonId)
                 .orElseThrow(()-> new RuntimeException("Livraison non trouvé"));
@@ -78,6 +89,9 @@ public class LivraisonService {
 
     }
 
+
+
+    @Override
     public LivraisonResponseDTO modifierStatus(Long id , StatutLivraison nouveauStatut){
         Livraison livraison = livraisonRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Livraison non Trouvé"));
@@ -92,24 +106,66 @@ public class LivraisonService {
         return livraisonMapper.ToDTO(livraisonRepository.save(livraison));
     }
 
+
+
+    @Override
     public List<LivraisonResponseDTO> getLivraisonParStatut(StatutLivraison statutLiv){
         return livraisonMapper.ToDTOs(livraisonRepository.findByStatut(statutLiv));
     }
 
+
+
+    @Override
     public List<LivraisonResponseDTO> getLivraisonParClient(Long clientId){
         return livraisonMapper.ToDTOs(livraisonRepository.findByClientId(clientId));
     }
 
+
+
+    @Override
     public List<LivraisonResponseDTO> getLivraisonParChauffeur(Long id){
         return livraisonMapper.ToDTOs(livraisonRepository.findByChauffeurId(id));
     }
 
+
+
+    @Override
     public List<LivraisonResponseDTO> getLivraisonParDate(LocalDate dateDepart, LocalDate dateFin){
         return livraisonMapper.ToDTOs(livraisonRepository.findLivraisonsEntreDates(dateDepart,dateFin));
     }
 
+
+    @Override
     public List<LivraisonResponseDTO> getLivraisonParVille(String ville){
         return livraisonMapper.ToDTOs(livraisonRepository.findByVilleDestination(ville));
+    }
+
+
+
+
+
+    @Override
+    public Page<LivraisonResponseDTO> listerLivraisonsPaginer(int page, int size){
+        Pageable pageable = PageRequest.of(page,size);
+        return livraisonRepository.findAll(pageable).map(livraisonMapper::ToDTO);
+    }
+
+    @Override
+    public Page<LivraisonResponseDTO> listerLivraisonsPaginerTrier(String sortField, String sortDirection,int page,int size){
+        Sort sort = null;
+        if (sortDirection.equalsIgnoreCase("asc")){
+            sort = Sort.by(sortField).ascending();
+        }else {
+            sort = Sort.by(sortField).descending();
+        }
+        Pageable pageable = PageRequest.of(page,size,sort);
+        return livraisonRepository.findAll(pageable).map(livraisonMapper::ToDTO);
+    }
+
+    @Override
+    public Page<LivraisonResponseDTO> listerLivraisonsParStatutPaginer(StatutLivraison statutLivraison,int page,int size){
+        Pageable pageable = PageRequest.of(page,size);
+        return livraisonRepository.findAllByStatut(statutLivraison,pageable).map(livraisonMapper::ToDTO);
     }
 
 

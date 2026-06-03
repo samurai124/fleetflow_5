@@ -4,8 +4,9 @@ package org.example.fleetflow.controller;
 import jakarta.validation.Valid;
 import org.example.fleetflow.dto.ClientRequestDTO;
 import org.example.fleetflow.dto.ClientResponseDTO;
-import org.example.fleetflow.service.ClientService;
+import org.example.fleetflow.service.ClientServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -19,7 +20,7 @@ public class ClientController {
 
 
     @Autowired
-    private ClientService clientService;
+    private ClientServiceImpl clientService;
 
 
     @GetMapping
@@ -82,4 +83,28 @@ public class ClientController {
         clientService.supprimerClient(id);
         return ResponseEntity.ok().build();
     }
+
+
+    @GetMapping("/paginer")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<ClientResponseDTO> listerClientsPaginer(
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return clientService.listerClientsPaginer(page,size);
+    }
+
+
+    @GetMapping("/paginer/trier")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<ClientResponseDTO> listerClientsPaginerTrierParChoix(
+            @RequestParam String  sortField,
+            @RequestParam String sortDIrection,
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return clientService.listerClientsPaginerTrierParChoix(sortField,sortDIrection,page,size);
+    }
+
+
 }

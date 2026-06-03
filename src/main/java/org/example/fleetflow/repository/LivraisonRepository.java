@@ -3,6 +3,8 @@ package org.example.fleetflow.repository;
 import org.example.fleetflow.Enums.StatutLivraison;
 import org.example.fleetflow.model.Chauffeur;
 import org.example.fleetflow.model.Livraison;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -31,5 +33,9 @@ public interface LivraisonRepository extends JpaRepository <Livraison,Long> {
 
     @Query("SELECT l FROM Livraison l WHERE l.adresseDestination LIKE %:ville%")
     List<Livraison> findByVilleDestination(@Param("ville") String ville);
+
+
+    Page<Livraison> findAllByStatut(StatutLivraison statut, Pageable pageable);
+
 
 }

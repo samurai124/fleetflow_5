@@ -15,10 +15,10 @@ import org.example.fleetflow.repository.ChauffeurRepository;
 import org.example.fleetflow.repository.ClientRepository;
 import org.example.fleetflow.repository.LivraisonRepository;
 import org.example.fleetflow.repository.VehiculeRepository;
-import org.example.fleetflow.service.ChauffeurService;
-import org.example.fleetflow.service.ClientService;
-import org.example.fleetflow.service.LivraisonService;
-import org.example.fleetflow.service.VehiculeService;
+import org.example.fleetflow.service.ChauffeurServiceImpl;
+import org.example.fleetflow.service.ClientServiceImpl;
+import org.example.fleetflow.service.LivraisonServiceImpl;
+import org.example.fleetflow.service.VehiculeServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentMatchers;
@@ -36,7 +36,7 @@ import static org.mockito.Mockito.when;
 class FleetFlowApplicationTests {
 
     @InjectMocks
-    private ClientService clientService;
+    private ClientServiceImpl clientService;
 
     @Mock
     private ClientMapper clientMapper;
@@ -45,7 +45,7 @@ class FleetFlowApplicationTests {
     private ClientRepository clientRepository;
 
     @InjectMocks
-    private VehiculeService vehiculeService;
+    private VehiculeServiceImpl vehiculeService;
 
     @Mock
     private VehiculeMapper vehiculeMapper;
@@ -54,7 +54,7 @@ class FleetFlowApplicationTests {
     private VehiculeRepository vehiculeRepository;
 
     @InjectMocks
-    private ChauffeurService chauffeurService;
+    private ChauffeurServiceImpl chauffeurService;
 
     @Mock
     private ChauffeurMapper chauffeurMapper;
@@ -63,7 +63,7 @@ class FleetFlowApplicationTests {
     private ChauffeurRepository chauffeurRepository;
 
     @InjectMocks
-    private LivraisonService livraisonService;
+    private LivraisonServiceImpl livraisonService;
 
     @Mock
     private LivraisonMapper livraisonMapper;

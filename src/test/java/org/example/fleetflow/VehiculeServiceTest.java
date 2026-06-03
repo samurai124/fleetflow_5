@@ -6,7 +6,7 @@ import org.example.fleetflow.dto.VehiculeResponseDTO;
 import org.example.fleetflow.mapper.VehiculeMapper;
 import org.example.fleetflow.model.Vehicule;
 import org.example.fleetflow.repository.VehiculeRepository;
-import org.example.fleetflow.service.VehiculeService;
+import org.example.fleetflow.service.VehiculeServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,7 +31,7 @@ public class VehiculeServiceTest {
     VehiculeMapper vehiculeMapper;
 
     @InjectMocks
-    VehiculeService vehiculeService;
+    VehiculeServiceImpl vehiculeService;
 
     @Test
     @DisplayName("Lister les véhicules disponibles (filtrage par statut)")

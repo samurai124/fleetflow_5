@@ -4,11 +4,13 @@ package org.example.fleetflow.controller;
 import jakarta.validation.Valid;
 import org.example.fleetflow.dto.ChauffeurRequestDTO;
 import org.example.fleetflow.dto.ChauffeurResponseDTO;
-import org.example.fleetflow.service.ChauffeurService;
+import org.example.fleetflow.service.ChauffeurServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.parameters.P;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,7 +20,7 @@ import java.util.List;
 public class ChauffeurController {
 
     @Autowired
-    ChauffeurService chauffeurService;
+    ChauffeurServiceImpl chauffeurService;
 
     @GetMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER', 'ROLE_CHAUFFEUR')")
@@ -68,6 +70,36 @@ public class ChauffeurController {
     ){
         chauffeurService.supprimerChauffeur(id);
         return ResponseEntity.ok().build();
+    }
+
+
+    @GetMapping("/liste/paginer")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<ChauffeurResponseDTO> listerPaginer(
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return chauffeurService.listeChaffeurPaginer(page,size);
+    }
+
+    @GetMapping("/liste/paginer/trier")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<ChauffeurResponseDTO> listerPaginerTrier(
+            @RequestParam String sortField,
+            @RequestParam String sortDirection,
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return chauffeurService.listeChauffeurTrierParChoix(sortField,sortDirection,page,size);
+    }
+
+    @GetMapping("/liste/paginer/disponible")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<ChauffeurResponseDTO> listerCHeffourDispo(
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+      return chauffeurService.listeChauffeurDisponible(page, size);
     }
 
 }

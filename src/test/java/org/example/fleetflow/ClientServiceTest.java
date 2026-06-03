@@ -5,7 +5,7 @@ import org.example.fleetflow.dto.ClientResponseDTO;
 import org.example.fleetflow.mapper.ClientMapper;
 import org.example.fleetflow.model.Client;
 import org.example.fleetflow.repository.ClientRepository;
-import org.example.fleetflow.service.ClientService;
+import org.example.fleetflow.service.ClientServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,7 +27,7 @@ public class ClientServiceTest {
     private ClientMapper clientMapper;
 
     @InjectMocks
-    private ClientService clientService;
+    private ClientServiceImpl clientService;
 
     @Test
     @DisplayName("Test de l'ajout d'un client (Cas normal)")

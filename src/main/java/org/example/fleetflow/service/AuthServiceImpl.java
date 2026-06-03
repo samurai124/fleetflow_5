@@ -5,6 +5,7 @@ import org.example.fleetflow.dto.LoginRequest;
 import org.example.fleetflow.dto.RegisterRequest;
 import org.example.fleetflow.model.User;
 import org.example.fleetflow.repository.UserRepository;
+import org.example.fleetflow.serviceInterface.AuthService;
 import org.example.fleetflow.util.JwtUtil;
 import org.example.fleetflow.Enums.UserRole;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +19,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class AuthService {
+public class AuthServiceImpl implements AuthService {
 
     @Autowired
     private AuthenticationManager authenticationManager;
@@ -32,6 +33,8 @@ public class AuthService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+
+    @Override
     public ResponseEntity<AuthResponse> login(LoginRequest request) {
         try {
             Authentication auth = authenticationManager.authenticate(
@@ -47,6 +50,9 @@ public class AuthService {
         }
     }
 
+
+
+    @Override
     public ResponseEntity<AuthResponse> register(RegisterRequest request) {
         try {
             if (userRepository.findByEmail(request.getEmail()).isPresent()) {

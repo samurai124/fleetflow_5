@@ -3,9 +3,10 @@ package org.example.fleetflow.controller;
 import jakarta.validation.Valid;
 import org.example.fleetflow.dto.VehiculeRequestDTO;
 import org.example.fleetflow.dto.VehiculeResponseDTO;
-import org.example.fleetflow.service.VehiculeService;
+import org.example.fleetflow.service.VehiculeServiceImpl;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -18,7 +19,7 @@ public class VehiculeController {
 
 
     @Autowired
-    private  VehiculeService vehiculeService;
+    private VehiculeServiceImpl vehiculeService;
 
 
     @GetMapping
@@ -72,4 +73,42 @@ public class VehiculeController {
     public ResponseEntity<List<VehiculeResponseDTO>> getVehiculesParCapacite(@RequestParam Double min) {
         return ResponseEntity.ok(vehiculeService.getVehiculesParCapacite(min));
     }
+
+
+
+    @GetMapping("/lister/paginer")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<VehiculeResponseDTO> listerVehiculesPaginer(
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return vehiculeService.listerVehiculesPaginer(page,size);
+    }
+
+
+
+    @GetMapping("/lister/disponible/paginer")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<VehiculeResponseDTO> listerVehiculesDisponibilPaginate(
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return vehiculeService.listerVehiculesDisponibilPaginer(page,size);
+    }
+
+
+
+    @GetMapping("/lister/disponible/paginer")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
+    public Page<VehiculeResponseDTO> listerVehiculesPaginerTrier(
+            @RequestParam String sortField,
+            @RequestParam String sortDirection,
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+        return vehiculeService.listerVehiculesPaginerTrier(sortField,sortDirection,page,size);
+    }
+
+
+
 }

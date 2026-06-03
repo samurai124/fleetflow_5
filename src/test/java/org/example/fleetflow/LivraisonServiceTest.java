@@ -13,7 +13,7 @@ import org.example.fleetflow.repository.ChauffeurRepository;
 import org.example.fleetflow.repository.ClientRepository;
 import org.example.fleetflow.repository.LivraisonRepository;
 import org.example.fleetflow.repository.VehiculeRepository;
-import org.example.fleetflow.service.LivraisonService;
+import org.example.fleetflow.service.LivraisonServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -52,7 +52,7 @@ public class LivraisonServiceTest {
 
 
     @InjectMocks
-    LivraisonService livraisonService;
+    LivraisonServiceImpl livraisonService;
 
     @Test
     @DisplayName("Test ajouter une livraison")
