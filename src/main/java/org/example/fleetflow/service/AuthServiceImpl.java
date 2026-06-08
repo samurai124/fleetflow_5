@@ -1,8 +1,13 @@
 package org.example.fleetflow.service;
 
+import lombok.RequiredArgsConstructor;
 import org.example.fleetflow.dto.AuthResponse;
 import org.example.fleetflow.dto.LoginRequest;
 import org.example.fleetflow.dto.RegisterRequest;
+import org.example.fleetflow.model.Admin;
+import org.example.fleetflow.model.Chauffeur;
+import org.example.fleetflow.model.Client;
+import org.example.fleetflow.model.Manager;
 import org.example.fleetflow.model.User;
 import org.example.fleetflow.repository.UserRepository;
 import org.example.fleetflow.serviceInterface.AuthService;
@@ -18,20 +23,18 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+@RequiredArgsConstructor
 @Service
 public class AuthServiceImpl implements AuthService {
 
-    @Autowired
-    private AuthenticationManager authenticationManager;
+    private final AuthenticationManager authenticationManager;
 
-    @Autowired
-    private JwtUtil jwtUtil;
+    private final JwtUtil jwtUtil;
 
-    @Autowired
-    private UserRepository userRepository;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
+
+    private final PasswordEncoder passwordEncoder;
 
 
     @Override
@@ -60,11 +63,18 @@ public class AuthServiceImpl implements AuthService {
                         .body(new AuthResponse(null, "Email already exists"));
             }
 
-            User user = new User();
+            UserRole role = UserRole.valueOf("ROLE_" + request.getRole().toUpperCase());
+
+            User user = switch (role) {
+                case ROLE_CLIENT -> new Client();
+                case ROLE_CHAUFFEUR -> new Chauffeur();
+                case ROLE_ADMIN -> new Admin();
+                case ROLE_MANAGER -> new Manager();
+            };
             user.setNom(request.getNom());
             user.setEmail(request.getEmail());
             user.setPassword(passwordEncoder.encode(request.getPassword()));
-            user.setRole(UserRole.valueOf("ROLE_" + request.getRole().toUpperCase()));
+            user.setRole(role);
 
             userRepository.save(user);
 

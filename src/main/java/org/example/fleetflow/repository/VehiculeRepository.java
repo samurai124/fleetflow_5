@@ -22,6 +22,6 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 //    @Query("SELECT v FROM Vehicule v WHERE v.capacite > :capacite")
 //    List<Vehicule> findByCapaciteGreaterThan(@Param("capacite") Double capacite);
 
-    Page<Vehicule> findAllByStatut_Disponible(Pageable pageable);
+    Page<Vehicule> findAllByStatut(Statutvehicule statut, Pageable pageable);
 
 }

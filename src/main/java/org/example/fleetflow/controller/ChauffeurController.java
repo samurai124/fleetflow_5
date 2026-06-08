@@ -30,10 +30,12 @@ public class ChauffeurController {
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER', 'ROLE_CHAUFFEUR')")
-    public ChauffeurResponseDTO consulterChauffeur(
-            @PathVariable long id
-    ){
-        return chauffeurService.getChauffeur(id);
+    public ResponseEntity<ChauffeurResponseDTO> consulterChauffeur(@PathVariable long id) {
+        ChauffeurResponseDTO chauffeur = chauffeurService.getChauffeur(id);
+        if (chauffeur == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.ok(chauffeur);
     }
 
     @GetMapping("/disponible")
@@ -59,8 +61,7 @@ public class ChauffeurController {
             @Valid
             @RequestBody ChauffeurRequestDTO chauffeurRequestDTO
     ){
-        ChauffeurResponseDTO response = chauffeurService.editerChauffeur(id,chauffeurRequestDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return ResponseEntity.ok(chauffeurService.editerChauffeur(id, chauffeurRequestDTO));
     }
 
     @DeleteMapping("/{id}")

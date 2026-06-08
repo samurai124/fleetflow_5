@@ -1,6 +1,7 @@
 package org.example.fleetflow.model;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.example.fleetflow.Enums.StatutLivraison;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -20,7 +21,7 @@ public class Livraison {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "La date de livraison est obligatoire")
+    @NotNull(message = "La date de livraison est obligatoire")
     private LocalDate dateLivraison;
 
     @NotBlank(message = "L'adresse de départ est obligatoire")

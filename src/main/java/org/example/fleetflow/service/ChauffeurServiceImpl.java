@@ -67,14 +67,12 @@ public class ChauffeurServiceImpl implements ChauffeurService {
     @Override
     @Transactional
     public ChauffeurResponseDTO editerChauffeur(long id,ChauffeurRequestDTO chauffeurRequestDTO){
-        if (chauffeurRepository.findById(id).orElse(null) != null){
-            Chauffeur chauffeur = chauffeurMapper.toEntity(chauffeurRequestDTO);
-            chauffeur.setId(id);
-            chauffeur.setPassword(passwordEncoder.encode(chauffeurRequestDTO.getPassword()));
-            ChauffeurResponseDTO chauffeurResponse = chauffeurMapper.toDto(chauffeurRepository.save(chauffeur));
-            return chauffeurResponse;
-        }
-        return null;
+        chauffeurRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Chauffeur non trouvé avec id : " + id));
+        Chauffeur chauffeur = chauffeurMapper.toEntity(chauffeurRequestDTO);
+        chauffeur.setId(id);
+        chauffeur.setPassword(passwordEncoder.encode(chauffeurRequestDTO.getPassword()));
+        return chauffeurMapper.toDto(chauffeurRepository.save(chauffeur));
     }
 
 

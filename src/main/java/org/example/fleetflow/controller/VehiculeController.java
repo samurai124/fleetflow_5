@@ -98,7 +98,7 @@ public class VehiculeController {
 
 
 
-    @GetMapping("/lister/disponible/paginer")
+    @GetMapping("/lister/paginer/trier")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
     public Page<VehiculeResponseDTO> listerVehiculesPaginerTrier(
             @RequestParam String sortField,

@@ -92,7 +92,7 @@ public class VehiculeServiceImpl implements VehiculeService {
 
     @Override
     public Page<VehiculeResponseDTO> listerVehiculesDisponibilPaginer(int page, int size){
-        return vehiculeRepository.findAllByStatut_Disponible(PageRequest.of(page,size)).map(vehiculeMapper::toDTO);
+        return vehiculeRepository.findAllByStatut(Statutvehicule.Disponible, PageRequest.of(page,size)).map(vehiculeMapper::toDTO);
     }
 
     @Override

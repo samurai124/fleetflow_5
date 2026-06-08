@@ -70,8 +70,7 @@ public class ClientController {
             @RequestBody ClientRequestDTO dto,
             @PathVariable long id
     ) {
-        ClientResponseDTO response = clientService.editClient(id, dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return ResponseEntity.ok(clientService.editClient(id, dto));
     }
 
 
@@ -98,12 +97,12 @@ public class ClientController {
     @GetMapping("/paginer/trier")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_MANAGER')")
     public Page<ClientResponseDTO> listerClientsPaginerTrierParChoix(
-            @RequestParam String  sortField,
-            @RequestParam String sortDIrection,
+            @RequestParam String sortField,
+            @RequestParam String sortDirection,
             @RequestParam int page,
             @RequestParam int size
     ){
-        return clientService.listerClientsPaginerTrierParChoix(sortField,sortDIrection,page,size);
+        return clientService.listerClientsPaginerTrierParChoix(sortField,sortDirection,page,size);
     }
 
 

@@ -2,6 +2,7 @@ package org.example.fleetflow.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.example.fleetflow.Enums.Statutvehicule;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -26,7 +27,7 @@ public class Vehicule {
     @NotBlank(message = "Type du vehicule est obligatoire")
     private String type;
 
-    @NotBlank(message = "Capacite est obligatoire")
+    @NotNull(message = "Capacite est obligatoire")
     private Double capacite;
 
     @Enumerated(EnumType.STRING)

@@ -60,14 +60,12 @@ public class ClientServiceImpl implements ClientService {
     @Override
     @Transactional
     public ClientResponseDTO editClient(long id, ClientRequestDTO client) {
-        if (clientRepository.findById(id).orElse(null) != null) {
-            Client client1 = clientMapper.toEntity(client);
-            client1.setId(id);
-            client1.setPassword(passwordEncoder.encode(client.getPassword()));
-            return clientMapper.toDto(clientRepository.save(client1));
-        } else {
-            return null;
-        }
+        clientRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Client non trouvé avec id : " + id));
+        Client client1 = clientMapper.toEntity(client);
+        client1.setId(id);
+        client1.setPassword(passwordEncoder.encode(client.getPassword()));
+        return clientMapper.toDto(clientRepository.save(client1));
     }
 
     @Override

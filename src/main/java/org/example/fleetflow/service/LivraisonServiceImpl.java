@@ -20,6 +20,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -61,6 +62,7 @@ public class LivraisonServiceImpl implements LivraisonService {
 
 
     @Override
+    @Transactional
     public LivraisonResponseDTO assignerChauffeurEtVehicule(Long livraisonId , Long chauffeurId , Long vehiculeId){
         Livraison livraison = livraisonRepository.findById(livraisonId)
                 .orElseThrow(()-> new RuntimeException("Livraison non trouvé"));
@@ -97,11 +99,15 @@ public class LivraisonServiceImpl implements LivraisonService {
                 .orElseThrow(() -> new RuntimeException("Livraison non Trouvé"));
         livraison.setStatut(nouveauStatut);
 
-        if (livraison.getStatut()== StatutLivraison.LIVREE){
-            livraison.getChauffeur().setDisponible(true);
-            livraison.getVehicule().setStatut(Statutvehicule.Disponible);
-            chauffeurRepository.save(livraison.getChauffeur());
-            vehiculeRepository.save(livraison.getVehicule());
+        if (nouveauStatut == StatutLivraison.LIVREE){
+            if (livraison.getChauffeur() != null) {
+                livraison.getChauffeur().setDisponible(true);
+                chauffeurRepository.save(livraison.getChauffeur());
+            }
+            if (livraison.getVehicule() != null) {
+                livraison.getVehicule().setStatut(Statutvehicule.Disponible);
+                vehiculeRepository.save(livraison.getVehicule());
+            }
         }
         return livraisonMapper.ToDTO(livraisonRepository.save(livraison));
     }
